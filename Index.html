@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lender invoice upgrade</title>
+<meta name="claude:search" content="An interactive comparison of a lender commission invoice: the fields a lending platform captures today against a market-standard Ugandan tax invoice. Switch between Today, Market standard and What changes views of a drawn invoice, tap any field for the reason and priority, try VAT and withholding tax settings, and tick off a prioritised change list. Looks like a printed invoice on a green desk, with a billing lifecycle strip.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a product spec shown to the founders, calm and exact
+   IDEA the invoice itself, printed on paper, marked up like a reviewer's proof
+   PICTURE a large A4-style invoice that redraws as Today / Market standard / What changes
+   COLOUR AfrikCap deep green ground band, white paper, lime for keep, amber change, red add
+   TYPE IBM Plex Sans throughout, as in the admin app
+   LAYOUT green band with title and figures; invoice left 60%, field detail right; stacks on phone */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f5,#0c1410);--ink:light-dark(#0f1b15,#e4ede8);--mute:light-dark(#55665d,#9db1a6);--line:light-dark(#d6e0da,#24342c);--paper:light-dark(#ffffff,#131e18);--green:light-dark(#0b5d3b,#2f9b6a);--band:light-dark(#0b4a30,#08281a);--keep:light-dark(#2f8f4e,#5cc584);--chg:light-dark(#b86e00,#f0a93b);--add:light-dark(#c4372a,#f07062);--keepbg:light-dark(#e3f4e8,#163323);--chgbg:light-dark(#fdf0d9,#3a2a10);--addbg:light-dark(#fde5e2,#3d1814)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--chg);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0!important}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:500}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:#eef7f1}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end}
+.top h1{font-size:clamp(30px,4vw,46px);font-weight:700}
+.top p{margin:12px 0 0;max-width:60ch;color:#cfe3d7}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fg{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:12px 14px}
+.fg b{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1;font-variant-numeric:tabular-nums}
+.fg span{font-size:14px;color:#cfe3d7}
+.fg.k b{color:#8fe0a8}.fg.c b{color:#ffc561}.fg.a b{color:#ff8f82}
+@media(max-width:760px){.top .wrap{grid-template-columns:1fr}}
+</style>
+<header class="band top">
+ <div class="wrap">
+  <div>
+   <h1>Our lender invoice captures the lender well but misses what a Ugandan invoice must carry</h1>
+   <p>The Legal &amp; Billing Profile already holds the buyer's legal details and a versioned commission agreement. What is missing sits on the seller side, in URA's EFRIS block, in per-loan lines and tax, and in everything after the invoice is sent.</p>
+  </div>
+  <div class="figs" id="figs"></div>
+ </div>
+</header>
+
+<style>
+.main .wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:start}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:500}
+.seg button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin:0 0 12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 0 var(--line),0 18px 40px -28px rgba(0,0,0,.45);padding:clamp(16px,3vw,34px)}
+.ph{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:3px solid var(--green);padding-bottom:12px;margin-bottom:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;color:var(--green)}
+.logo span{display:grid;place-items:center;width:34px;height:34px;border-radius:7px;background:var(--green);color:#fff;font-size:19px}
+.ph h2{font-size:26px;text-align:right}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:12px}
+.blk h4{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--mute)}
+.f{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:1px solid transparent;border-radius:6px;padding:5px 8px;margin:1px 0;background:none;color:var(--ink);font-size:14px;min-height:34px;align-items:center}
+.f .l{color:var(--mute);flex:none;max-width:48%}
+.f .v{text-align:right;overflow-wrap:anywhere}
+.f:hover{border-color:var(--line)}
+.f.sel{outline:2px solid var(--green)}
+.f.gone{opacity:.42}.f.gone .v{font-style:italic}
+.m-changes .f.keep{background:var(--keepbg);border-color:color-mix(in srgb,var(--keep) 40%,transparent)}
+.m-changes .f.chg{background:var(--chgbg);border-color:color-mix(in srgb,var(--chg) 45%,transparent)}
+.m-changes .f.add{background:var(--addbg);border-color:color-mix(in srgb,var(--add) 45%,transparent)}
+.m-changes .f.gone{opacity:1}
+.ura{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;border:1px dashed var(--line);border-radius:6px;padding:8px;margin-bottom:12px}
+.qr{width:62px;height:62px}
+table.lines{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 8px}
+.lines th{font-size:13px;font-weight:600;color:var(--mute);text-align:left;border-bottom:1px solid var(--line);padding:6px}
+.lines td{padding:6px;border-bottom:1px solid var(--line)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tot{margin-left:auto;max-width:360px}
+.tot .f.big{font-weight:700;font-size:16px;border-top:2px solid var(--ink);border-radius:0}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin:12px 0 0;font-size:14px;color:var(--mute)}
+.opts label{display:flex;align-items:center;gap:8px;min-height:44px}
+.opts input{width:20px;height:20px;accent-color:var(--green)}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.side{position:sticky;top:16px;display:grid;gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h3{font-size:22px;margin:4px 0 10px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px}
+.tag.keep{background:var(--keepbg);color:var(--keep)}.tag.chg{background:var(--chgbg);color:var(--chg)}.tag.add{background:var(--addbg);color:var(--add)}
+.pri{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line);margin-left:6px}
+.dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 12px;font-size:15px;margin:0}
+.dl dt{color:var(--mute)}.dl dd{margin:0}
+.bars div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.2em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars .t{height:10px;border-radius:5px;background:var(--line);overflow:hidden;display:flex}
+.bars .t i{display:block;height:100%}
+@media(max-width:900px){.main .wrap{grid-template-columns:1fr}.side{position:static}}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}.ph h2{text-align:left}.f .l{max-width:55%}}
+</style>
+<section class="band main">
+ <div class="wrap">
+  <div>
+   <div class="seg" role="group" aria-label="Invoice view">
+    <button id="v-today" data-m="today" aria-pressed="false">Today</button>
+    <button id="v-std" data-m="std" aria-pressed="false">Market standard</button>
+    <button id="v-chg" data-m="changes" aria-pressed="true">What changes</button>
+   </div>
+   <p class="legend" id="legend"></p>
+   <article class="paper" id="paper"></article>
+   <div class="opts">
+    <label><input type="checkbox" id="o-vat"> Commission is VAT-taxable (18%)</label>
+    <label><input type="checkbox" id="o-wht" checked> Lender withholds 6% WHT</label>
+   </div>
+   <p class="note">Sample loans and amounts, no borrower data. Commission follows the Talem agreement v2: 2.5% of disbursed principal, 1% of original principal at full repayment. The VAT and WHT switches show the two tax questions still open.</p>
+  </div>
+  <aside class="side">
+   <div class="card" id="detail" aria-live="polite"></div>
+   <div class="card"><h3>Fields by section</h3><div class="bars" id="bars"></div></div>
+  </aside>
+ </div>
+</section>
+
+<style>
+.flow h2,.todo h2{font-size:clamp(26px,3vw,34px)}
+.flow p.lead,.todo p.lead{color:var(--mute);margin:8px 0 18px;max-width:70ch}
+.stages{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;counter-reset:s}
+.st{position:relative;padding:44px 10px 10px;border-top:4px solid var(--line)}
+.st::before{content:"";position:absolute;top:-13px;left:10px;width:22px;height:22px;border-radius:50%;border:4px solid var(--paper);background:var(--c)}
+.st b{display:block;font-size:15px;line-height:1.25}
+.st small{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.st .tag{margin-top:8px}
+.st.keep{--c:var(--keep);border-color:var(--keep)}.st.chg{--c:var(--chg);border-color:var(--chg)}.st.add{--c:var(--add);border-color:var(--add)}
+@media(max-width:900px){.stages{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}}
+@media(max-width:520px){.stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band flow" style="background:var(--paper);border-block:1px solid var(--line)">
+ <div class="wrap">
+  <h2>After an invoice is sent, almost nothing is tracked yet</h2>
+  <p class="lead">The billing lifecycle, from a ready profile to a closed invoice. Colours show what the platform does today, based on the screens reviewed on 04/12/2026.</p>
+  <div class="stages" id="stages"></div>
+ </div>
+</section>
+
+<style>
+.fil{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.fil button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.fil button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+table.td{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+.td th{font-size:13px;color:var(--mute);font-weight:600;text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+.td td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+.td tr.done td{opacity:.5}.td tr.done td:nth-child(3){text-decoration:line-through}
+.td input{width:22px;height:22px;accent-color:var(--green)}
+.prog{font-size:14px;color:var(--mute);margin:10px 0 0}
+.oq{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px;margin-top:22px}
+.oq div{border-left:4px solid var(--chg);background:var(--paper);padding:12px 14px;border-radius:0 8px 8px 0;font-size:15px}
+.src{font-size:14px;color:var(--mute);margin-top:22px}.src a{color:var(--green)}
+</style>
+<section class="band todo">
+ <div class="wrap">
+  <h2>What we should change, in order</h2>
+  <p class="lead">Every change from the invoice above, with an owner. Ticks are kept in this browser only.</p>
+  <div class="fil" id="fil" role="group" aria-label="Filter by priority"></div>
+  <div class="scroll"><table class="td stack" id="todo"><thead><tr><th>Done</th><th>Priority</th><th>Change</th><th>Why</th><th>Owner</th></tr></thead><tbody></tbody></table></div>
+  <p class="prog" id="prog"></p>
+  <div class="oq">
+   <div><b>Is AfrikCap VAT-registered?</b><br>If yes, every invoice goes through URA's EFRIS and carries a fiscal document number, verification code and QR code. The 2026 threshold is UGX 300 million.</div>
+   <div><b>Is the commission VAT-exempt?</b><br>Financial services are exempt in Uganda; whether arranging loans counts needs a tax adviser. Today's "Standard" setting would add 18%.</div>
+   <div><b>Is the 1% repayment fee agreed?</b><br>Project docs say AfrikCap earns only on disbursal; the Talem agreement v2 adds a fee at full repayment. Confirm with Harsh.</div>
+  </div>
+  <p class="src">Sources: <a href="https://ura.go.ug/en/efris/">URA EFRIS</a> · <a href="https://www.vatcalc.com/uganda/uganda-vat-e-invoicing-e-receipt-efris-jan-2021/">VATCalc on EFRIS</a> · <a href="https://www.ey.com/en_gl/technical/tax-alerts/uganda-issues-tax-amendment-acts-for-2026">EY, Uganda Tax Amendment Acts 2026</a> · <a href="https://taxsummaries.pwc.com/Uganda/Corporate/Other-taxes">PwC, Uganda VAT</a> · <a href="https://www.pwc.com/ug/en/assets/pdf/tax-datacard-2026-2027.pdf">PwC tax data card 2026/27</a>. Not tax advice; confirm with a Ugandan tax adviser.</p>
+ </div>
+</section>
+
+<script>
+{
+const S={keep:'Keep',chg:'Change',add:'Add'};
+const F=[
+['s_name','Seller','Legal name','AfriSky Connect Ltd. (AfrikCap)','Not on the invoice screens reviewed','add','p1','Every tax invoice names the seller as registered with URSB. Confirm the exact name against the URSB certificate.','Developer'],
+['s_tin','Seller','Seller TIN','1000123456','Not seen','add','p1','URA requires the supplier TIN on a B2B invoice; EFRIS rejects invoices without it.','Developer'],
+['s_vat','Seller','VAT status','VAT registered / not registered','Not seen','add','p0','Decides whether the invoice goes through EFRIS and whether VAT can be charged at all.','Harsh / Pooja'],
+['s_addr','Seller','Address','Plot 12, Kampala Road, Kampala','Not seen','add','p1','Standard on every invoice; finance teams file by it.','Developer'],
+['u_fdn','URA EFRIS','Fiscal document no.','FDN 3240019876543','Not seen','add','p1','EFRIS issues this number when it validates the invoice. Needed only if AfrikCap is VAT-registered.','Developer'],
+['u_ver','URA EFRIS','Verification code + QR','Code 51 8472 0093 + QR','Not seen','add','p1','Lets the lender check the invoice on the URA portal. Without it a VAT-registered seller\'s invoice is not deductible for the lender.','Developer'],
+['b_name','Buyer','Legal name','Talem Credit','Talem Credit','keep','','Captured from the URSB certificate field. Already at market standard.',''],
+['b_tin','Buyer','Buyer TIN','1004567890','Field exists, blank for Talem','chg','p0','B2B tax invoices carry the buyer TIN. Make it required before issue, like the address.','Amit'],
+['b_addr','Buyer','Registered address','Plot 5, Lumumba Ave, Kampala','Field exists, blank; blocks issue','chg','p0','The block is right. Talem cannot be invoiced until the address is filled.','Amit'],
+['b_attn','Buyer','Attn','Finance Manager, Talem Credit','Blank','chg','p0','Prints as Attn. Should name the lender\'s finance contact.','Amit'],
+['b_mail','Buyer','Invoice email','finance@lender (sample)','Set to an AfrikCap founder\'s own email','chg','p0','Talem\'s invoices would reach AfrikCap, not the lender. Replace with Talem\'s finance email.','Amit'],
+['h_no','Header','Invoice number','AFC-TLC-2026-12-001','Not seen','add','p1','Sequential, never reused. A credit note refers back to it.','Developer'],
+['h_date','Header','Issue / due date','31/12/2026 / 30/01/2027','Payment terms 30 days','chg','p2','Terms exist. Check the PDF prints both dates.','Amit'],
+['h_per','Header','Billing period','01/12/2026 – 31/12/2026','Monthly, Kampala calendar month','keep','','Matches market practice for commission billing.',''],
+['h_cur','Header','Currency','UGX','UGX','keep','','Set per lender.',''],
+['h_agr','Header','Agreement ref.','TLC-AFC-2026-v2','Blank; panel shows v2 from 01/12/2026','chg','p0','Ties each fee to the signed terms. Fill from the signed agreement.','Harsh'],
+['l_lines','Lines','One line per loan','Loan ref, date, principal, rate, fee','Not seen','add','p1','Lenders reconcile commission loan by loan. Use loan references only, never borrower names.','Developer'],
+['t_tax','Tax','VAT line','Exempt or 18%, with the reason','One setting per lender: Standard','chg','p0','The exemption reason must print on exempt lines. Today\'s Standard setting may add 18% wrongly.','Harsh / Pooja'],
+['t_wht','Tax','Withholding tax','6% expected, net payable shown','Not seen','add','p1','Lenders that are withholding agents pay 6% less on services over UGX 1 million. Show the net so payments reconcile.','Developer'],
+['p_bank','Payment','Bank details + reference','AfrikCap account, ref = invoice no.','Not seen','add','p1','Makes incoming payments matchable to the invoice.','Developer']
+];
+const D={};F.forEach(r=>D[r[0]]={id:r[0],sec:r[1],l:r[2],std:r[3],now:r[4],s:r[5],p:r[6],why:r[7],own:r[8]});
+const L=[['TLC-L-0142','03/12/2026','Disbursement',20000000,.025],['TLC-L-0147','09/12/2026','Disbursement',15000000,.025],['TLC-L-0151','17/12/2026','Disbursement',12000000,.025],['TLC-L-0098','22/12/2026','Full repayment',8000000,.01]];
+const ST=[['Profile ready','Legal and billing details complete','keep'],['Generate','Month-end run, one line per loan','chg'],['Fiscalise','EFRIS number, code, QR','add'],['Send','To the lender\'s finance contact','chg'],['Lender pays','Net of 6% withholding tax','add'],['Match payment','Paid, part-paid, overdue','add'],['Remind','Before and after the due date','add'],['Credit note','When a loan reverses or a fee is wrong','add']];
+let mode='changes',sel='t_tax',pf='all',done={};
+try{done=JSON.parse(localStorage.getItem('afc-inv-done')||'{}')}catch(e){}
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('en-GB');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cnt={keep:0,chg:0,add:0};F.forEach(r=>cnt[r[5]]++);
+$('figs').innerHTML=[['k',cnt.keep,'fields at standard'],['c',cnt.chg,'to fix'],['a',cnt.add,'to add']].map(x=>`<div class="fg ${x[0]}"><b>${x[1]}</b><span>${x[2]}</span></div>`).join('');
+function fld(id,val){const d=D[id];const gone=mode==='today'&&d.s==='add';const v=val!==undefined&&mode!=='today'?val:(mode==='today'?(d.s==='add'?'Not captured':d.now):d.std);
+return `<button class="f ${d.s} ${gone?'gone':''} ${sel===id?'sel':''}" data-id="${id}"><span class="l">${esc(d.l)}</span><span class="v">${esc(v)}</span></button>`}
+function draw(){
+const vat=$('o-vat').checked,wht=$('o-wht').checked;
+document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
+$('paper').className='paper m-'+mode;
+$('legend').innerHTML=mode==='changes'?[['keep','Keep'],['chg','Change'],['add','Add']].map(x=>`<span><i style="background:var(--${x[0]})"></i>${x[1]}</span>`).join(''):mode==='today'?'<span>Greyed fields are not captured on the screens reviewed.</span>':'<span>A compliant Ugandan commission invoice, with sample values.</span>';
+let sub=0;const rows=L.map(x=>{const fee=x[3]*x[4];sub+=fee;return `<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td class="num">${fmt(x[3])}</td><td class="num">${(x[4]*100).toFixed(1)}%</td><td class="num">${fmt(fee)}</td></tr>`}).join('');
+const v=vat?sub*.18:0,tot=sub+v,w=wht&&sub>1000000?sub*.06:0,net=tot-w;
+const linesBlock=mode==='today'?fld('l_lines'):`${fld('l_lines','4 loans below')}<div class="scroll"><table class="lines"><thead><tr><th>Loan ref.</th><th>Date</th><th>Fee type</th><th class="num">Principal</th><th class="num">Rate</th><th class="num">Fee (UGX)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+const tax=mode==='today'?`${fld('t_tax')}${fld('t_wht')}`:`<div class="f"><span class="l">Subtotal</span><span class="v num">${fmt(sub)}</span></div>${fld('t_tax',vat?'VAT 18%: '+fmt(v):'Exempt, financial services: 0')}<div class="f big"><span class="l">Total</span><span class="v num">UGX ${fmt(tot)}</span></div>${fld('t_wht',wht?'Less 6% WHT: '+fmt(w):'No WHT: 0')}<div class="f"><span class="l"><b>Net payable</b></span><span class="v num"><b>UGX ${fmt(net)}</b></span></div>`;
+const ura=mode==='today'?`<div>${fld('u_fdn')}${fld('u_ver')}</div>`:`<div class="ura"><svg class="qr" viewBox="0 0 21 21" aria-label="Sample QR code">${qr()}</svg><div>${fld('u_fdn')}${fld('u_ver')}</div></div>`;
+$('paper').innerHTML=`<div class="ph"><div class="logo"><span>A</span>AfrikCap</div><h2>Tax invoice</h2></div>
+<div class="grid2"><div class="blk"><h4>From</h4>${['s_name','s_tin','s_vat','s_addr'].map(i=>fld(i)).join('')}</div><div class="blk"><h4>Bill to</h4>${['b_name','b_tin','b_addr','b_attn','b_mail'].map(i=>fld(i)).join('')}</div></div>
+<div class="grid2"><div class="blk"><h4>Invoice</h4>${['h_no','h_date','h_per','h_cur','h_agr'].map(i=>fld(i)).join('')}</div><div class="blk"><h4>URA EFRIS</h4>${ura}</div></div>
+<div class="blk"><h4>Commission</h4>${linesBlock}</div>
+<div class="grid2"><div class="blk"><h4>Payment</h4>${fld('p_bank')}</div><div class="blk tot"><h4>Totals and tax</h4>${tax}</div></div>`;
+detail();}
+function qr(){let s=7,o='';const r=()=>(s=s*16807%2147483647)/2147483647;const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="currentColor"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="var(--paper)"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="currentColor"/>`;
+for(let y=0;y<21;y++)for(let x=0;x<21;x++){if((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12))continue;if(r()>.52)o+=`<rect x="${x}" y="${y}" width="1" height="1" fill="currentColor"/>`}
+return fin(0,0)+fin(14,0)+fin(0,14)+o}
+function detail(){const d=D[sel];$('detail').innerHTML=`<span class="tag ${d.s}">${S[d.s]}</span>${d.p?`<span class="pri">${d.p}</span>`:''}<h3>${esc(d.l)}</h3><dl class="dl"><dt>Section</dt><dd>${esc(d.sec)}</dd><dt>Today</dt><dd>${esc(d.now)}</dd><dt>Standard</dt><dd>${esc(d.std)}</dd><dt>Why</dt><dd>${esc(d.why)}</dd>${d.own?`<dt>Owner</dt><dd>${esc(d.own)}</dd>`:''}</dl>`}
+const secs=[...new Set(F.map(r=>r[1]))];
+$('bars').innerHTML=secs.map(s=>{const rs=F.filter(r=>r[1]===s),n=rs.length;const seg=k=>{const c=rs.filter(r=>r[5]===k).length;return c?`<i style="width:${c/n*100}%;background:var(--${k})"></i>`:''};return `<div><span>${s}</span><span class="t">${seg('keep')}${seg('chg')}${seg('add')}</span><span class="num">${n}</span></div>`}).join('');
+$('stages').innerHTML=ST.map(x=>`<div class="st ${x[2]}"><b>${x[0]}</b><small>${x[1]}</small><span class="tag ${x[2]}">${x[2]==='keep'?'In place':x[2]==='chg'?'Partly there':'Not seen'}</span></div>`).join('');
+const T=F.filter(r=>r[6]).sort((a,b)=>a[6].localeCompare(b[6]));
+function todo(){$('fil').innerHTML=['all','p0','p1','p2'].map(p=>`<button data-p="${p}" aria-pressed="${pf===p}">${p==='all'?'All ('+T.length+')':p+' ('+T.filter(r=>r[6]===p).length+')'}</button>`).join('');
+$('todo').tBodies[0].innerHTML=T.filter(r=>pf==='all'||r[6]===pf).map(r=>`<tr class="${done[r[0]]?'done':''}"><td data-l="Done"><input type="checkbox" id="c-${r[0]}" data-c="${r[0]}" ${done[r[0]]?'checked':''} aria-label="Mark done: ${esc(r[2])}"></td><td data-l="Priority"><span class="pri" style="margin:0">${r[6]}</span></td><td data-l="Change"><b>${esc(r[2])}</b>: ${esc(r[1]==='Buyer'&&r[5]==='chg'?'fill or correct':r[5]==='add'?'add':'fix')}</td><td data-l="Why">${esc(r[7])}</td><td data-l="Owner">${esc(r[8])}</td></tr>`).join('');
+const n=T.filter(r=>done[r[0]]).length;$('prog').textContent=`${n} of ${T.length} changes ticked.`}
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;draw()});
+$('paper').addEventListener('click',e=>{const b=e.target.closest('.f[data-id]');if(!b)return;sel=b.dataset.id;draw()});
+$('o-vat').addEventListener('change',draw);$('o-wht').addEventListener('change',draw);
+$('fil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pf=b.dataset.p;todo()});
+$('todo').addEventListener('change',e=>{const c=e.target.dataset.c;if(!c)return;done[c]=e.target.checked;try{localStorage.setItem('afc-inv-done',JSON.stringify(done))}catch(x){}todo()});
+draw();todo();
+}
+</script>
+</body>
+</html>
